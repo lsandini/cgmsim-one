@@ -289,7 +289,7 @@
 </nav>
 
 <h2 id="tdd"><span class="num">1</span>Total daily dose (TDD)</h2>
-<p>You enter the virtual patient’s age (18 to 100 years), sex, weight, height and activity level. Everything else is derived from these, starting with the total daily dose: the insulin the patient needs in a day, basal and boluses together. The derived parameters are then locked (“Protected Parameters”), so that you learn the patient’s response by watching it, as you would with a real person.</p>
+<p>You enter the virtual patient’s age (18 to 100 years), sex, weight, height and activity level. Everything else is derived from these, starting with the total daily dose: the insulin the patient needs in a day, basal and boluses together, in insulin units (U). The derived parameters are then locked (“Protected Parameters”), so that you learn the patient’s response by watching it, as you would with a real person.</p>
 <div class="equation">
   <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mtext>weight</mtext><mo>×</mo><mtext>rate</mtext><mo>×</mo><mtext>activity</mtext><mo>×</mo><mtext>sex</mtext><mspace width="0.6em"></mspace><mtext class="unit">U/day, at least 5 U</mtext></mrow></math>
 </div>
@@ -299,7 +299,7 @@
   <li><strong>activity:</strong> sedentary × 1.15, moderate × 1.0, active × 0.85, athlete × 0.72 (exercise improves insulin sensitivity).</li>
   <li><strong>sex:</strong> male × 0.95, female × 1.0.</li>
 </ul>
-<p>Weight-based dosing is the usual starting point: most studies find a total daily dose of around 0.5–0.6 U/kg. The AIM system, derived from insulin pump users with good glucose control, gives a complete set of formulas (weights in pounds in the original; the kilogram values are converted):</p>
+<p>Weight-based dosing is the usual starting point: most studies find a total daily dose of around 0.5–0.6 U/kg. Davidson and colleagues at Atlanta Diabetes Associates developed the Accurate Insulin Management (AIM) system, a consistent set of dosing guidelines for the total daily dose, the basal insulin, the insulin sensitivity factor (ISF) and the carb ratio (CR), the last two explained in <a href="#isf-cr">section 2</a>. They derived its constants from the records of 167 insulin pump users with good glucose control (glycated haemoglobin, HbA1c, of 7 % or less, and no severe hypoglycaemia). The AIM formulas are given for weight in pounds; we converted them to kilograms:</p>
 <div class="equation">
   <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mn>0.24</mn><mo>×</mo><mtext>weight (lb)</mtext><mo>≈</mo><mn>0.53</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow></math>
   <math display="block"><mrow><mtext>basal</mtext><mo>=</mo><mn>0.47</mn><mo>×</mo><mtext>TDD</mtext></mrow></math>
@@ -395,7 +395,8 @@
 </div>
 <ul class="legend">
   <li><strong>CHO:</strong> the carbohydrates of the meal, in grams.</li>
-  <li><strong>CR:</strong> the carb ratio, grams covered by 1 unit (also called ICR).</li>
+  <li><strong>CR:</strong> the carb ratio, grams covered by 1 unit (also called the insulin-to-carbohydrate ratio, ICR).</li>
+  <li><strong>Current BG, Target BG:</strong> the current blood glucose (BG) and the glucose aimed for, in mg/dL.</li>
   <li><strong>ISF:</strong> the insulin sensitivity factor, mg/dL lowered by 1 unit (also called CF, correction factor).</li>
   <li><strong>IOB:</strong> insulin on board.</li>
 </ul>
@@ -410,7 +411,7 @@
 </div>
 
 <h2 id="step"><span class="num">6</span>From insulin and food to glucose</h2>
-<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 7</a>), the glucose released by the liver (<a href="#egp">section 8</a>) and the insulin acting (<a href="#insulin">section 3</a>).</p>
+<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 7</a>), the glucose released by the liver, called endogenous glucose production or EGP (<a href="#egp">section 8</a>) and the insulin acting (<a href="#insulin">section 3</a>). ΔG is the change in glucose over one step, in mg/dL.</p>
 <div class="equation">
   <math display="block"><mrow><mtext>ΔG</mtext><mo>=</mo><mtext>carbohydrate effect</mtext><mo>+</mo><mtext>EGP</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>insulin effect</mtext></mrow></math>
   <math display="block"><mrow><mtext>insulin effect</mtext><mo>=</mo><mtext>insulin activity (U/min)</mtext><mo>×</mo><mtext>5 min</mtext><mo>×</mo><mtext>ISF</mtext></mrow></math>
@@ -456,7 +457,7 @@
 </div>
 
 <h2 id="sensor"><span class="num">9</span>Sensor noise</h2>
-<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real CGM does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
+<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real continuous glucose monitor (CGM) does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
 <div class="equation">
   <math display="block"><mrow><mtext>reading</mtext><mo>=</mo><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>×</mo><mtext>true glucose</mtext><mo>+</mo><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>+</mo><mtext>noise</mtext></mrow></math>
   <math display="block"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mn>1.048</mn><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mn>0.033</mn><mi>d</mi><mo>+</mo><mn>0.002</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math>
@@ -480,7 +481,7 @@
 <p>Arrows follow the usual CGM conventions: flat between −1 and +1 mg/dL per minute, one diagonal arrow up to ±2, one straight arrow up to ±3, two arrows beyond.</p>
 
 <h2>Choices we did not make</h2>
-<p>Research simulators describe glucose regulation with compartmental models of differential equations: Bergman’s minimal model, the UVA/Padova simulator (accepted by the US FDA for pre-clinical testing of control algorithms) and Hovorka’s model. They are more realistic, but they need many patient-specific parameters, and their realism does not help in learning the basics of insulin, food and timing. Other refinements, such as an insulin sensitivity that varies through the day, are also left out. CGMSim ONE keeps to models whose every step can be explained on this page.</p>
+<p>Research simulators describe glucose regulation with compartmental models of differential equations: Bergman’s minimal model, the University of Virginia (UVA) / Padova simulator (accepted by the US FDA for pre-clinical testing of control algorithms) and Hovorka’s model. They are more realistic, but they need many patient-specific parameters, and their realism does not help in learning the basics of insulin, food and timing. Other refinements, such as an insulin sensitivity that varies through the day, are also left out. CGMSim ONE keeps to models whose every step can be explained on this page.</p>
 
 <h2>Open source</h2>
 <p>The simulation builds on <a href="https://github.com/lsandini/cgmsim-lib" target="_blank" rel="noopener">cgmsim-lib</a>, the open-source library of the CGMSIM simulator, where the insulin, carbohydrate and liver models are published.</p>
