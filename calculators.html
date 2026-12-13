@@ -298,6 +298,7 @@
     <li><a href="#isf-cr">Insulin sensitivity factor and carb ratio</a></li>
     <li><a href="#insulin">Insulin action</a></li>
     <li><a href="#iob">Insulin on board (IOB)</a></li>
+    <li><a href="#long-acting">Long-acting insulin</a></li>
     <li><a href="#bolus">Bolus calculation</a></li>
     <li><a href="#step">From insulin and food to glucose</a></li>
     <li><a href="#carbs">Carbohydrate absorption</a></li>
@@ -356,6 +357,7 @@
 <ul>
   <li><strong>Rapid-acting insulin</strong> (boluses): peak at 75 minutes for NovoRapid / Humalog and 55 minutes for Fiasp / Lyumjev, the peak times given in the derivation of the curve.</li>
   <li><strong>Insulin pump:</strong> the basal rate is delivered as a small bolus of rapid-acting insulin every 5 minutes (rate ÷ 12), only while the pump is running and its reservoir holds insulin.</li>
+  <li><strong>Long-acting insulin</strong> (injections): see <a href="#long-acting">section 5</a>.</li>
 </ul>
 <div class="sources">
   <p>Sources</p>
@@ -375,23 +377,6 @@
   </ul>
 </div>
 
-<h3>Long-acting insulin</h3>
-<p>The patient is treated as in current practice: injections of a long-acting insulin plus a rapid-acting insulin at meals, or a pump delivering rapid-acting insulin as a continuous basal plus mealtime boluses. Long-acting insulin uses the same kind of curve, with durations from cgmsim-lib that grow with the dose per kilogram:</p>
-<ul>
-  <li><strong>Lantus</strong> (glargine 100 U/mL): 22 h + 12 h × dose (U) / weight (kg); peak at duration ÷ 2.5.</li>
-  <li><strong>Toujeo</strong> (glargine 300 U/mL): 24 h + 14 h × dose / weight; peak at duration ÷ 2.5.</li>
-  <li><strong>Tresiba</strong> (degludec): 42 h; peak at duration ÷ 3.</li>
-</ul>
-<p>These follow the published order: glargine 300 U/mL acts longer than glargine 100 U/mL (up to 36 hours in clamp studies), and degludec longer still (a half-life over 25 hours, twice that of glargine). <strong>Our choice:</strong> the dose-dependent formulas are cgmsim-lib’s modelling choice.</p>
-<div class="sources">
-  <p>Sources</p>
-  <ul>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8481000/" target="_blank" rel="noopener">Holt RIG et al. The management of type 1 diabetes in adults. A consensus report by the ADA and the EASD. Diabetologia, 2021</a></li>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4342764/" target="_blank" rel="noopener">Shiramoto M et al. Single-dose new insulin glargine 300 U/ml provides prolonged, stable glycaemic control in Japanese and European people with type 1 diabetes. Diabetes Obes Metab, 2015</a></li>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4156782/" target="_blank" rel="noopener">Haahr H, Heise T. A review of the pharmacological properties of insulin degludec and their clinical relevance. Clin Pharmacokinet, 2014</a></li>
-  </ul>
-</div>
-
 <h2 id="iob"><span class="num">4</span>Insulin on board (IOB)</h2>
 <p>Insulin on board is the insulin from earlier doses still to act: for each dose, the part of its activity curve not yet used. Bolus calculators subtract it so that doses do not stack.</p>
 <div class="equation">
@@ -406,7 +391,26 @@
   </ul>
 </div>
 
-<h2 id="bolus"><span class="num">5</span>Bolus calculation</h2>
+<h2 id="long-acting"><span class="num">5</span>Long-acting insulin</h2>
+<p>The patient is treated as in current practice: either multiple daily injections (MDI) of a long-acting insulin plus a rapid-acting insulin at meals, or a pump delivering rapid-acting insulin as a continuous basal plus mealtime boluses (<a href="#insulin">section 3</a>). With injections, the long-acting insulin is injected once or twice a day. It follows the same kind of curve as the other insulins, over a day or more, and its duration grows with the dose per kilogram of body weight:</p>
+<ul>
+  <li><strong>Lantus</strong> (glargine 100 U/mL): 22 h + 12 h × dose (U) / weight (kg); peak at duration ÷ 2.5.</li>
+  <li><strong>Toujeo</strong> (glargine 300 U/mL): 24 h + 14 h × dose / weight; peak at duration ÷ 2.5.</li>
+  <li><strong>Tresiba</strong> (degludec): 42 h; peak at duration ÷ 3.</li>
+</ul>
+<p>These follow the published order: glargine 300 U/mL acts longer than glargine 100 U/mL (up to 36 hours in clamp studies), and degludec longer still (a half-life over 25 hours, twice that of glargine).</p>
+<p><strong>Our choice:</strong> the dose-dependent durations are cgmsim-lib’s modelling choice. Long-acting insulin always lowers the simulated glucose, but it is never counted in the insulin on board shown (<a href="#iob">section 4</a>).</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8481000/" target="_blank" rel="noopener">Holt RIG et al. The management of type 1 diabetes in adults. A consensus report by the ADA and the EASD. Diabetologia, 2021</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4342764/" target="_blank" rel="noopener">Shiramoto M et al. Single-dose new insulin glargine 300 U/ml provides prolonged, stable glycaemic control in Japanese and European people with type 1 diabetes. Diabetes Obes Metab, 2015</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4156782/" target="_blank" rel="noopener">Haahr H, Heise T. A review of the pharmacological properties of insulin degludec and their clinical relevance. Clin Pharmacokinet, 2014</a></li>
+    <li><a href="https://github.com/lsandini/cgmsim-lib" target="_blank" rel="noopener">cgmsim-lib, the open-source library of the CGMSIM simulator</a></li>
+  </ul>
+</div>
+
+<h2 id="bolus"><span class="num">6</span>Bolus calculation</h2>
 <p>A bolus consists of a meal insulin part and a correction insulin part, from which the insulin on board is subtracted. It brings together the carb ratio and the ISF (<a href="#isf-cr">section 2</a>) and the IOB (<a href="#iob">section 4</a>):</p>
 <div class="equation">
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>Bolus insulin</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>Meal insulin</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>Correction insulin</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>IOB</mtext></mrow></math></div>
@@ -429,15 +433,15 @@
   </ul>
 </div>
 
-<h2 id="step"><span class="num">6</span>From insulin and food to glucose</h2>
-<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 7</a>), the glucose released by the liver, called endogenous glucose production or EGP (<a href="#egp">section 8</a>) and the insulin acting (<a href="#insulin">section 3</a>). ΔG is the change in glucose over one step, in mg/dL.</p>
+<h2 id="step"><span class="num">7</span>From insulin and food to glucose</h2>
+<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 8</a>), the glucose released by the liver, called endogenous glucose production or EGP (<a href="#egp">section 9</a>) and the insulin acting (<a href="#insulin">section 3</a>). ΔG is the change in glucose over one step, in mg/dL.</p>
 <div class="equation">
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>ΔG</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>carbohydrate effect</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>EGP</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>insulin effect</mtext></mrow></math></div>
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>insulin effect</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>insulin activity (U/min)</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>5 min</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>ISF</mtext></mrow></math></div>
 </div>
 <p>True glucose is kept between 40 and 400 mg/dL. The same model, run forward from the latest reading, gives the forecast shown on the chart and used for the predictive alerts.</p>
 
-<h2 id="carbs"><span class="num">7</span>Carbohydrate absorption</h2>
+<h2 id="carbs"><span class="num">8</span>Carbohydrate absorption</h2>
 <p>Each meal is logged with an absorption time: fast (2 hours), medium (3.5 hours) or slow (6 hours). Following cgmsim-lib, it is split into a fast and a slow part, each absorbed along a triangle: the absorption rate rises steadily to a peak at half its time, then falls back to zero.</p>
 <ul>
   <li><strong>Fast part:</strong> the first 15 g, plus a random 0–50 % of the rest, absorbed over half the absorption time, kept between 90 and 150 minutes. A meal of 15 g or less is all fast.</li>
@@ -455,7 +459,7 @@
   </ul>
 </div>
 
-<h2 id="egp"><span class="num">8</span>Endogenous glucose production (EGP)</h2>
+<h2 id="egp"><span class="num">9</span>Endogenous glucose production (EGP)</h2>
 <p>Between meals, glucose comes from the liver: endogenous glucose production. CGMSim ONE uses the cgmsim-lib model, a teaching simplification rather than a published physiological model:</p>
 <div class="equation">
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>EGP</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>0.002</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>weight</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>rhythm</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>suppression</mtext></mrow></math><span class="eq-unit">mg/dL per min</span></div>
@@ -475,7 +479,7 @@
   </ul>
 </div>
 
-<h2 id="sensor"><span class="num">9</span>Sensor noise</h2>
+<h2 id="sensor"><span class="num">10</span>Sensor noise</h2>
 <p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real continuous glucose monitor (CGM) does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
 <div class="equation">
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>reading</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>true glucose</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>noise</mtext></mrow></math></div>
