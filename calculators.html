@@ -31,6 +31,10 @@
     --control: #d9e4f5;
     --control-text: #243f6c;
     --accent: #3b60a8;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #ef4444;
+    --danger-text: #7f1d1d;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -47,6 +51,10 @@
       --control: #243b63;
       --control-text: #e1ebfc;
       --accent: #4a6489;
+      --danger: #fca5a5;
+      --danger-bg: #3a1620;
+      --danger-border: #ef4444;
+      --danger-text: #fee2e2;
     }
   }
   :root[data-theme="dark"] {
@@ -63,6 +71,10 @@
     --control: #243b63;
     --control-text: #e1ebfc;
     --accent: #4a6489;
+    --danger: #fca5a5;
+    --danger-bg: #3a1620;
+    --danger-border: #ef4444;
+    --danger-text: #fee2e2;
   }
 
   * { box-sizing: border-box; }
@@ -131,13 +143,6 @@
   h1 { font-size: 26px; line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
   .meta { font-size: 13px; color: var(--text-muted); margin: 0; }
 
-  .summary {
-    background: var(--highlight);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin: 0 0 8px;
-  }
-
   h2 {
     font-size: 17px;
     font-weight: 600;
@@ -152,17 +157,72 @@
   strong { color: var(--text-primary); font-weight: 600; }
   a { color: var(--tint); text-decoration-thickness: 1px; text-underline-offset: 2px; word-break: break-word; }
 
-  /* Formulas and reference tags (this page only) */
-  .formula {
+  /* Disclaimer (this page only), in the app's error red */
+  .disclaimer {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: 12px;
+    padding: 12px 16px 14px;
+    margin: 0 0 12px;
+  }
+  .disclaimer .disclaimer-title {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--danger);
+  }
+  .disclaimer p { margin: 0; color: var(--danger-text); }
+  .disclaimer strong { color: var(--danger-text); }
+
+  /* Formulas, written in MathML (no script) */
+  .equation {
     background: var(--highlight);
     border-radius: 12px;
-    padding: 12px 16px;
-    margin: 0 0 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    color: var(--text-primary);
+    padding: 6px 16px;
+    margin: 0 0 10px;
     overflow-x: auto;
+    color: var(--text-primary);
   }
+  .equation math {
+    display: block;
+    margin: 12px 0;
+    font-family: inherit;
+    font-size: 1.05em;
+  }
+  .equation mo { padding: 0 0.15em; }
+  .equation .unit { color: var(--text-muted); font-size: 0.85em; }
+
+  /* Contents, section numbers and variable legends (this page only) */
+  .toc {
+    background: var(--highlight);
+    border-radius: 12px;
+    padding: 12px 16px 10px;
+    margin: 4px 0 8px;
+  }
+  .toc p {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 24px; }
+  .toc li { margin-bottom: 3px; break-inside: avoid; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  h2[id] { scroll-margin-top: 16px; }
+  h2 .num {
+    display: inline-block;
+    min-width: 1.6em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .legend { list-style: none; padding-left: 0; font-size: 14px; }
+  .legend li { margin-bottom: 2px; }
+
   .sources {
     margin: 4px 0 12px;
     padding: 8px 0 0;
@@ -179,19 +239,6 @@
   }
   .sources ul { margin: 0; padding-left: 18px; color: var(--text-muted); }
   .sources li { margin-bottom: 3px; }
-  .tag {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.6;
-    padding: 0 8px;
-    margin: 0 2px;
-    border-radius: 999px;
-    background: var(--control);
-    color: var(--control-text);
-    white-space: nowrap;
-  }
-
   footer { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 24px; }
   footer p { color: var(--text-muted); margin: 0; }
 </style>
@@ -217,62 +264,81 @@
   </div>
 </header>
 
-<p class="summary"><strong>Educational simulator, not a medical device.</strong> CGMSim ONE simulates a virtual adult with type 1 diabetes, entirely on your device. It does not connect to any glucose sensor, insulin pump or health record, and every value in it is simulated. Never use it to calculate or adjust a real insulin dose, or to make decisions about anyone’s health.</p>
+<div class="disclaimer" role="note">
+  <p class="disclaimer-title">Disclaimer</p>
+  <p><strong>Educational simulator, not a medical device.</strong> CGMSim ONE simulates a virtual adult with type 1 diabetes, entirely on your device. It does not connect to any glucose sensor, insulin pump or health record, and every value in it is simulated. Never use it to calculate or adjust a real insulin dose, or to make decisions about anyone’s health.</p>
+</div>
 
-<p>This page describes every calculation the app makes, the choices behind them and the literature they come from. The published literature offers many ways to model each part of glucose regulation, from simple rules of thumb to large systems of differential equations. CGMSim ONE deliberately uses simple, transparent models that run instantly on a phone and show the patterns that matter for learning: how insulin, food and the liver push glucose up and down over hours. They are not fitted to any real person and do not predict anyone’s glucose.</p>
+<p>This page describes every calculation the app makes, the choices behind them and the literature they come from. The literature offers many ways to model glucose regulation, from simple rules of thumb to large systems of differential equations. CGMSim ONE deliberately uses simple, transparent models that run instantly on a phone and show the patterns that matter for learning: how insulin, food and the liver push glucose up and down over hours. They are not fitted to any real person and do not predict anyone’s glucose.</p>
 
-<p>The sources are given under each section. Every link opens a publication or a page that is free to read, with no login; a source without a link is not freely available online.</p>
+<p>The sections build on each other: the patient’s insulin needs first, then how insulin acts and how a bolus is calculated, then the models that move the glucose. The sources are listed under each section. Every link opens a page that is free to read, with no login: the full publication, or its abstract where the full text needs a subscription (this is noted). A source without a link is not freely available online.</p>
 
-<h2>The virtual patient</h2>
-<p>You enter the patient’s age (18 to 100 years), sex, weight, height and activity level. The app derives their therapy parameters from these with classic, widely taught rules. They are then locked (“Protected Parameters”), so that you learn the patient’s response by watching it, as you would with a real person.</p>
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#tdd">Total daily dose (TDD)</a></li>
+    <li><a href="#isf-cr">Insulin sensitivity factor and carb ratio</a></li>
+    <li><a href="#insulin">Insulin action</a></li>
+    <li><a href="#iob">Insulin on board (IOB)</a></li>
+    <li><a href="#bolus">Bolus calculation</a></li>
+    <li><a href="#step">From insulin and food to glucose</a></li>
+    <li><a href="#carbs">Carbohydrate absorption</a></li>
+    <li><a href="#egp">Endogenous glucose production (EGP)</a></li>
+    <li><a href="#sensor">Sensor noise</a></li>
+  </ol>
+</nav>
 
-<h3>Total daily dose (TDD)</h3>
-<p class="formula">TDD (U/day) = weight (kg) × rate × activity × sex &nbsp;(at least 5 U)</p>
-<ul>
-  <li><strong>Rate by age:</strong> 0.9 U/kg at 18 years (late puberty), 0.55 U/kg from 19 to 64, 0.5 U/kg from 65.</li>
-  <li><strong>Activity:</strong> sedentary × 1.15, moderate × 1.0, active × 0.85, athlete × 0.72 (exercise improves insulin sensitivity).</li>
-  <li><strong>Sex:</strong> male × 0.95, female × 1.0.</li>
+<h2 id="tdd"><span class="num">1</span>Total daily dose (TDD)</h2>
+<p>You enter the virtual patient’s age (18 to 100 years), sex, weight, height and activity level. Everything else is derived from these, starting with the total daily dose: the insulin the patient needs in a day, basal and boluses together. The derived parameters are then locked (“Protected Parameters”), so that you learn the patient’s response by watching it, as you would with a real person.</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mtext>weight</mtext><mo>×</mo><mtext>rate</mtext><mo>×</mo><mtext>activity</mtext><mo>×</mo><mtext>sex</mtext><mspace width="0.6em"></mspace><mtext class="unit">U/day, at least 5 U</mtext></mrow></math>
+</div>
+<ul class="legend">
+  <li><strong>weight:</strong> in kg.</li>
+  <li><strong>rate:</strong> 0.9 U/kg at 18 years (late puberty), 0.55 U/kg from 19 to 64, 0.5 U/kg from 65.</li>
+  <li><strong>activity:</strong> sedentary × 1.15, moderate × 1.0, active × 0.85, athlete × 0.72 (exercise improves insulin sensitivity).</li>
+  <li><strong>sex:</strong> male × 0.95, female × 1.0.</li>
 </ul>
-<p>Weight-based dosing is the usual starting point: most studies find a total daily dose of around 0.5–0.6 U/kg. The age, activity and sex factors are our own simplification of the known effects of puberty, exercise and body composition on insulin needs.</p>
+<p>Weight-based dosing is the usual starting point: most studies find a total daily dose of around 0.5–0.6 U/kg. The AIM system, derived from insulin pump users with good glucose control, gives a complete set of formulas (weights in pounds in the original; the kilogram values are converted):</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mn>0.24</mn><mo>×</mo><mtext>weight (lb)</mtext><mo>≈</mo><mn>0.53</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow></math>
+  <math display="block"><mrow><mtext>basal</mtext><mo>=</mo><mn>0.47</mn><mo>×</mo><mtext>TDD</mtext></mrow></math>
+  <math display="block"><mrow><mtext>ISF</mtext><mo>=</mo><mfrac><mrow><mn>1700</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math>
+  <math display="block"><mrow><mtext>CR</mtext><mo>=</mo><mfrac><mrow><mn>2.8</mn><mo>×</mo><mtext>weight (lb)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mo>≈</mo><mfrac><mrow><mn>6.2</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math>
+</div>
+<p><strong>Our choice:</strong> the adult rate of 0.55 U/kg, close to the AIM value. The age, activity and sex factors are our own simplification of the known effects of puberty, exercise and body composition on insulin needs.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19158048/" target="_blank" rel="noopener">Davidson PC, Hebblewhite HR, Steed RD, Bode BW. Analysis of guidelines for basal-bolus insulin dosing: basal insulin, correction factor, and carbohydrate-to-insulin ratio. Endocr Pract, 2008</a> (abstract on PubMed; full text by subscription)</li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4960276/" target="_blank" rel="noopener">King AB. A review of insulin-dosing formulas for continuous subcutaneous insulin infusion (CSII) for adults with type 1 diabetes. Curr Diab Rep, 2016</a></li>
     <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK279114/" target="_blank" rel="noopener">The Management of Type 1 Diabetes. Endotext, NCBI Bookshelf</a></li>
   </ul>
 </div>
 
-<h3>Insulin sensitivity factor and carb ratio</h3>
-<p class="formula">ISF (mg/dL per U) = 1800 / TDD &nbsp;(10 to 250)<br>CR (g per U) = 500 / TDD &nbsp;(2 to 60)</p>
-<p>In mmol/L the ISF is the same value divided by 18 (the “100 rule”). The literature proposes other constants: 1700 or 1960 for the ISF, 450, 300–400 or a weight-adjusted formula for the carb ratio. We kept the classic 1800 and 500 rules because they are the ones most often taught.</p>
+<h2 id="isf-cr"><span class="num">2</span>Insulin sensitivity factor and carb ratio</h2>
+<p>The insulin sensitivity factor (ISF) is how far 1 unit of insulin lowers glucose; the carb ratio (CR) is how many grams of carbohydrate 1 unit covers. Both come from the TDD with the classic rules:</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>ISF</mtext><mo>=</mo><mfrac><mrow><mn>1800</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">mg/dL per U, 10 to 250</mtext></mrow></math>
+  <math display="block"><mrow><mtext>CR</mtext><mo>=</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">g per U, 2 to 60</mtext></mrow></math>
+</div>
+<p>In mmol/L the ISF is the same value divided by 18 (the “100 rule”). The literature proposes other constants: 1700 or 1960 for the ISF, and 450, 300–400 or a weight-adjusted formula for the carb ratio; the AIM system in <a href="#tdd">section 1</a> uses 1700 and a weight-based carb ratio.</p>
+<p><strong>Our choice:</strong> the 1800 and 500 rules, because they are the ones most often taught.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19158048/" target="_blank" rel="noopener">Davidson PC, Hebblewhite HR, Steed RD, Bode BW. Analysis of guidelines for basal-bolus insulin dosing: basal insulin, correction factor, and carbohydrate-to-insulin ratio. Endocr Pract, 2008</a> (abstract on PubMed; full text by subscription)</li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4960276/" target="_blank" rel="noopener">King AB. A review of insulin-dosing formulas for continuous subcutaneous insulin infusion (CSII) for adults with type 1 diabetes. Curr Diab Rep, 2016</a></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2956816/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for insulin dosing in continuous subcutaneous insulin infusion using new formulas from a retrospective study of individuals with optimal glucose levels. J Diabetes Sci Technol, 2010</a></li>
   </ul>
 </div>
 
-<h3>Duration of insulin action (DIA)</h3>
-<p>6.5 hours for a sedentary patient, 6 for moderate, 5.7 for active and 5.5 for an athlete. With curvilinear insulin-on-board curves like ours, a duration of 4.5 to 6 hours fits rapid-acting insulin best. The longer values reflect the slower insulin action we assume for less active patients.</p>
-<div class="sources">
-  <p>Sources</p>
-  <ul>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3045234/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for optimal bolus calculator settings in adults. J Diabetes Sci Technol, 2011</a></li>
-  </ul>
-</div>
-
-<h3>Default basal rate</h3>
-<p>One flat rate, solved so that over 24 hours the basal insulin exactly balances the liver’s glucose output (see below), rounded to 0.05 U/h. It is the same for pump and injection therapy. Because the liver follows a daily rhythm, glucose drifts up around dawn and down in the afternoon with this flat rate: shaping the basal schedule is left to the user, as an exercise.</p>
-
-<h2>How glucose changes, step by step</h2>
-<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects:</p>
-<p class="formula">ΔG = carbohydrate effect + liver production − insulin effect</p>
-<p>True glucose is kept between 40 and 400 mg/dL. The same model run forward from the latest reading gives the forecast shown on the chart and used for the predictive alerts.</p>
-
-<h2>Insulin action</h2>
-<p>All insulin acts through an exponential activity curve. Its formula was derived for Loop, an open-source automated insulin delivery algorithm that in 2023 became the first of its kind to be cleared by the US Food and Drug Administration (FDA). Each dose has a curve defined by its peak time and its duration; the curve rises, peaks and fades smoothly to zero at the end of its duration.</p>
-<p class="formula">insulin effect (mg/dL) = activity (U/min) × 5 min × ISF</p>
+<h2 id="insulin"><span class="num">3</span>Insulin action</h2>
+<p>Every insulin dose acts through an exponential activity curve, defined by its peak time and its duration: it rises, peaks and fades smoothly to zero at the end of the duration. The formula was derived for Loop, an open-source automated insulin delivery algorithm that in 2023 became the first of its kind to be cleared by the US Food and Drug Administration (FDA).</p>
+<ul>
+  <li><strong>Rapid-acting insulin</strong> (boluses): peak at 75 minutes for NovoRapid / Humalog and 55 minutes for Fiasp / Lyumjev, the peak times given in the derivation of the curve.</li>
+  <li><strong>Insulin pump:</strong> the basal rate is delivered as a small bolus of rapid-acting insulin every 5 minutes (rate ÷ 12), only while the pump is running and its reservoir holds insulin.</li>
+</ul>
 <div class="sources">
   <p>Sources</p>
   <ul>
@@ -280,18 +346,25 @@
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10563523/" target="_blank" rel="noopener">Braune K, Hussain S, Lal R. The first regulatory clearance of an open-source automated insulin delivery algorithm. J Diabetes Sci Technol, 2023</a></li>
   </ul>
 </div>
+
+<h3>Duration of insulin action (DIA)</h3>
+<p>The duration of rapid-acting insulin depends on the activity level: 6.5 hours for a sedentary patient, 6 for moderate, 5.7 for active and 5.5 for an athlete. With curvilinear curves like ours, a duration of 4.5 to 6 hours fits rapid-acting insulin best.</p>
+<p><strong>Our choice:</strong> the longer values for less active patients reflect the slower insulin action we assume for them.</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3045234/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for optimal bolus calculator settings in adults. J Diabetes Sci Technol, 2011</a></li>
+  </ul>
+</div>
+
+<h3>Long-acting insulin</h3>
+<p>The patient is treated as in current practice: injections of a long-acting insulin plus a rapid-acting insulin at meals, or a pump delivering rapid-acting insulin as a continuous basal plus mealtime boluses. Long-acting insulin uses the same kind of curve, with durations from cgmsim-lib that grow with the dose per kilogram:</p>
 <ul>
-  <li><strong>Rapid-acting insulin</strong> (boluses): peak at 75 minutes for NovoRapid / Humalog, 55 minutes for Fiasp / Lyumjev, lasting the patient’s DIA. These are the peak times given in the derivation of the exponential curve.</li>
-  <li><strong>Insulin pump:</strong> the basal rate is delivered as a small bolus every 5 minutes (rate ÷ 12), each on the same rapid-acting curve, only while the pump is running and only while its reservoir holds insulin.</li>
-  <li><strong>Long-acting insulin</strong> (injections), on the same kind of curve, with durations from cgmsim-lib:
-    <ul>
-      <li>Lantus (glargine 100 U/mL): 22 h + 12 h × dose (U) / weight (kg); peak at duration ÷ 2.5.</li>
-      <li>Toujeo (glargine 300 U/mL): 24 h + 14 h × dose / weight; peak at duration ÷ 2.5.</li>
-      <li>Tresiba (degludec): 42 h; peak at duration ÷ 3.</li>
-    </ul>
-  </li>
+  <li><strong>Lantus</strong> (glargine 100 U/mL): 22 h + 12 h × dose (U) / weight (kg); peak at duration ÷ 2.5.</li>
+  <li><strong>Toujeo</strong> (glargine 300 U/mL): 24 h + 14 h × dose / weight; peak at duration ÷ 2.5.</li>
+  <li><strong>Tresiba</strong> (degludec): 42 h; peak at duration ÷ 3.</li>
 </ul>
-<p>The patient is treated as in current practice: injections of a long-acting insulin plus a rapid-acting insulin at meals, or a pump delivering rapid-acting insulin as a continuous basal plus mealtime boluses. The long-acting durations follow the published order: glargine 300 U/mL acts longer than glargine 100 U/mL (up to 36 hours in clamp studies), and degludec longer still (a half-life over 25 hours, twice that of glargine). Their dose-dependent formulas are cgmsim-lib’s modelling choice.</p>
+<p>These follow the published order: glargine 300 U/mL acts longer than glargine 100 U/mL (up to 36 hours in clamp studies), and degludec longer still (a half-life over 25 hours, twice that of glargine). <strong>Our choice:</strong> the dose-dependent formulas are cgmsim-lib’s modelling choice.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
@@ -301,8 +374,12 @@
   </ul>
 </div>
 
-<h3>Insulin on board (IOB)</h3>
-<p>The glucose curve is driven by all insulin. Insulin on board is the insulin still to act, as bolus calculators track it. The IOB the app displays counts what remains of the boluses, plus the difference between the basal the pump delivered and the basal it was programmed to deliver. Long-acting injections are not included, and a pump running its schedule adds nothing.</p>
+<h2 id="iob"><span class="num">4</span>Insulin on board (IOB)</h2>
+<p>Insulin on board is the insulin from earlier doses still to act: for each dose, the part of its activity curve not yet used. Bolus calculators subtract it so that doses do not stack.</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>IOB</mtext><mo>=</mo><mtext>bolus IOB</mtext><mo>+</mo><mo>(</mo><mtext>delivered pump basal</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>programmed pump basal</mtext><mo>)</mo><mspace width="0.25em"></mspace><mtext>IOB</mtext></mrow></math>
+</div>
+<p><strong>Our choice:</strong> the IOB the app displays and doses from leaves out long-acting injections, and a pump running its programmed schedule adds nothing; only a deviation from the schedule counts. The glucose itself is always driven by all the insulin, long-acting and basal included.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
@@ -310,33 +387,87 @@
   </ul>
 </div>
 
-<h2>Carbohydrates</h2>
-<p>Each meal is logged with an absorption speed: fast (2 hours), medium (3.5 hours) or slow (6 hours). Following cgmsim-lib, it is split into two triangular absorption waves:</p>
-<ul>
-  <li><strong>Fast wave:</strong> the first 15 g, plus a random 0–50 % of the rest, absorbed over half the absorption time (kept between 90 and 150 minutes).</li>
-  <li><strong>Slow wave:</strong> the remaining grams, absorbed over the whole absorption time.</li>
+<h2 id="bolus"><span class="num">5</span>Bolus calculation</h2>
+<p>A bolus consists of a meal insulin part and a correction insulin part, from which the insulin on board is subtracted. It brings together the carb ratio and the ISF (<a href="#isf-cr">section 2</a>) and the IOB (<a href="#iob">section 4</a>):</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>Bolus insulin</mtext><mo>=</mo><mtext>Meal insulin</mtext><mo>+</mo><mtext>Correction insulin</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>IOB</mtext></mrow></math>
+  <math display="block"><mrow><mtext>Bolus insulin</mtext><mo>=</mo><mfrac><mrow><mtext>CHO</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mo>+</mo><mfrac><mrow><mtext>Current BG</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>Target BG</mtext></mrow><mrow><mtext>ISF</mtext></mrow></mfrac><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>IOB</mtext></mrow></math>
+</div>
+<ul class="legend">
+  <li><strong>CHO:</strong> the carbohydrates of the meal, in grams.</li>
+  <li><strong>CR:</strong> the carb ratio, grams covered by 1 unit (also called ICR).</li>
+  <li><strong>ISF:</strong> the insulin sensitivity factor, mg/dL lowered by 1 unit (also called CF, correction factor).</li>
+  <li><strong>IOB:</strong> insulin on board.</li>
 </ul>
-<p class="formula">carbohydrate effect (mg/dL) = carbs absorbed (g) × ISF / CR</p>
-<p>The ratio ISF / CR is how much 1 g of carbohydrate raises glucose for this patient, the same relation the rules above build on.</p>
+<p>If no food is to be eaten, the meal insulin part is zero; if the glucose is already at the target, the correction insulin part is zero. Below the target the correction is negative and reduces the meal insulin.</p>
+<p><strong>Our choices:</strong> the target is the middle of the patient’s target range, and the result is never below 0 U. In the Android app, the bolus wizard shows each of these terms and rounds the dose down to the pump’s 0.05 U or the pen’s 0.5 U steps; when the result is negative, it shows how many grams of carbohydrate would cover it instead. The iOS app does not include the bolus wizard.</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4455388/" target="_blank" rel="noopener">Schmidt S, Nørgaard K. Bolus calculators. J Diabetes Sci Technol, 2014</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3045234/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for optimal bolus calculator settings in adults. J Diabetes Sci Technol, 2011</a></li>
+  </ul>
+</div>
 
-<h2>The liver</h2>
-<p>The liver releases glucose all day. CGMSim ONE uses the cgmsim-lib model, a teaching simplification rather than a published physiological model:</p>
-<p class="formula">liver (mg/dL per min) = 0.002 × weight × ISF / CR × rhythm × suppression</p>
+<h2 id="step"><span class="num">6</span>From insulin and food to glucose</h2>
+<p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 7</a>), the glucose released by the liver (<a href="#egp">section 8</a>) and the insulin acting (<a href="#insulin">section 3</a>).</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>ΔG</mtext><mo>=</mo><mtext>carbohydrate effect</mtext><mo>+</mo><mtext>EGP</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>insulin effect</mtext></mrow></math>
+  <math display="block"><mrow><mtext>insulin effect</mtext><mo>=</mo><mtext>insulin activity (U/min)</mtext><mo>×</mo><mtext>5 min</mtext><mo>×</mo><mtext>ISF</mtext></mrow></math>
+</div>
+<p>True glucose is kept between 40 and 400 mg/dL. The same model, run forward from the latest reading, gives the forecast shown on the chart and used for the predictive alerts.</p>
+
+<h2 id="carbs"><span class="num">7</span>Carbohydrate absorption</h2>
+<p>Each meal is logged with an absorption time: fast (2 hours), medium (3.5 hours) or slow (6 hours). Following cgmsim-lib, it is split into a fast and a slow part, each absorbed along a triangle: the absorption rate rises steadily to a peak at half its time, then falls back to zero.</p>
 <ul>
-  <li><strong>Daily rhythm:</strong> 1 + 0.2 × sin(2π × hour / 24), so 20 % more at 06:00 and 20 % less at 18:00. It reproduces the dawn phenomenon, the early-morning rise in glucose.</li>
+  <li><strong>Fast part:</strong> the first 15 g, plus a random 0–50 % of the rest, absorbed over half the absorption time, kept between 90 and 150 minutes. A meal of 15 g or less is all fast.</li>
+  <li><strong>Slow part:</strong> the remaining grams, absorbed over the whole absorption time.</li>
+</ul>
+<div class="equation">
+  <math display="block"><mrow><mtext>carbohydrate effect</mtext><mo>=</mo><mtext>carbs absorbed (g)</mtext><mo>×</mo><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">mg/dL</mtext></mrow></math>
+</div>
+<p>The ratio ISF / CR is how much 1 g of carbohydrate raises this patient’s glucose, the same relation the rules in <a href="#isf-cr">section 2</a> build on.</p>
+<p><strong>Our choice:</strong> the random share of the fast part makes two identical meals act a little differently, as real meals do; it is fixed per meal, so recalculating does not change it.</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://github.com/lsandini/cgmsim-lib" target="_blank" rel="noopener">cgmsim-lib, the open-source library of the CGMSIM simulator</a></li>
+  </ul>
+</div>
+
+<h2 id="egp"><span class="num">8</span>Endogenous glucose production (EGP)</h2>
+<p>Between meals, glucose comes from the liver: endogenous glucose production. CGMSim ONE uses the cgmsim-lib model, a teaching simplification rather than a published physiological model:</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>EGP</mtext><mo>=</mo><mn>0.002</mn><mo>×</mo><mtext>weight</mtext><mo>×</mo><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mo>×</mo><mtext>rhythm</mtext><mo>×</mo><mtext>suppression</mtext><mspace width="0.6em"></mspace><mtext class="unit">mg/dL per min</mtext></mrow></math>
+  <math display="block"><mrow><mtext>rhythm</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mtext>hour</mtext></mrow><mrow><mn>24</mn></mrow></mfrac><mo>)</mo></mrow></math>
+</div>
+<ul class="legend">
+  <li><strong>Daily rhythm:</strong> 20 % more at 06:00 and 20 % less at 18:00. It reproduces the dawn phenomenon, the early-morning rise in glucose.</li>
   <li><strong>Suppression by insulin:</strong> insulin lowers the liver’s output along a Hill curve, to 35 % of its baseline at most. When a pump stops or its reservoir runs dry, insulin falls, the liver is no longer held back and glucose rises.</li>
 </ul>
+<h3>The default basal rate</h3>
+<p>The basal insulin’s job is to balance this production. The app starts every patient with one flat rate, solved so that over 24 hours it exactly balances the EGP, rounded to 0.05 U/h; it is the same for pump and injection therapy.</p>
+<p><strong>Our choice:</strong> because the liver follows a daily rhythm, glucose drifts up around dawn and down in the afternoon with this flat rate. Shaping the basal schedule is left to the user, as an exercise.</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://github.com/lsandini/cgmsim-lib" target="_blank" rel="noopener">cgmsim-lib, the open-source library of the CGMSIM simulator</a></li>
+  </ul>
+</div>
 
-<h2>The glucose sensor</h2>
-<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real CGM does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor:</p>
-<p class="formula">reading = a(day) × true glucose + b(day) + noise</p>
+<h2 id="sensor"><span class="num">9</span>Sensor noise</h2>
+<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real CGM does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
+<div class="equation">
+  <math display="block"><mrow><mtext>reading</mtext><mo>=</mo><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>×</mo><mtext>true glucose</mtext><mo>+</mo><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>+</mo><mtext>noise</mtext></mrow></math>
+  <math display="block"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mn>1.048</mn><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mn>0.033</mn><mi>d</mi><mo>+</mo><mn>0.002</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math>
+  <math display="block"><mrow><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">&#x2212;</mo><mn>6.398</mn><mo>+</mo><mn>6.179</mn><mi>d</mi><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mn>0.448</mn><msup><mi>d</mi><mn>2</mn></msup><mspace width="0.6em"></mspace><mtext class="unit">mg/dL</mtext></mrow></math>
+</div>
 <ul>
-  <li><strong>Drift:</strong> a(d) = 1.048 − 0.033 d + 0.002 d² and b(d) = −6.398 + 6.179 d − 0.448 d² (mg/dL), with d the sensor day. The model was fitted on 10-day sensors; the app’s sensors last 15 days, so the curve is stretched over 15 days.</li>
   <li><strong>Noise:</strong> two second-order autoregressive (AR(2)) processes, one specific to the sensor and one common to all sensors, together about 8 mg/dL standard deviation, correlated over roughly 30 minutes.</li>
   <li><strong>Noise level:</strong> the patient’s noise level scales the noise and the drift; 5 reproduces the published G6 sensor, 0 gives exact readings.</li>
   <li><strong>Sessions:</strong> a new sensor warms up for 30 minutes and has its own noise. Readings range from 40 to 400 mg/dL, like a real sensor’s reporting limits.</li>
 </ul>
-<p>Sensor noise never affects the patient’s physiology. Forecasts show the expected sensor reading: they start at the latest reading and settle on the true glucose within 30–45 minutes.</p>
+<p><strong>Our choices:</strong> the model was fitted on 10-day sensors; the app’s sensors last 15 days, so the drift is stretched over 15 days. Sensor noise never affects the patient’s physiology. Forecasts show the expected sensor reading: they start at the latest reading and settle on the true glucose within 30–45 minutes.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
