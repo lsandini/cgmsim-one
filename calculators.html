@@ -185,14 +185,32 @@
     overflow-x: auto;
     color: var(--text-primary);
   }
-  .equation math {
-    display: block;
+  /* Each formula is split at its operators, so a long one wraps onto an indented line on a phone. */
+  .eq-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: 6px;
     margin: 12px 0;
+    padding-left: 1.5em;
+    text-indent: 0;
+  }
+  .eq-line > :first-child { margin-left: -1.5em; }
+  .eq-line math {
     font-family: inherit;
     font-size: 1.05em;
+    white-space: nowrap;
+    math-style: normal;
   }
-  .equation mo { padding: 0 0.15em; }
-  .equation .unit { color: var(--text-muted); font-size: 0.85em; }
+  .eq-unit {
+    margin-left: 0.6em;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  @media (max-width: 480px) {
+    .equation { padding: 4px 12px; }
+    .eq-line math { font-size: 1em; }
+  }
 
   /* Contents, section numbers and variable legends (this page only) */
   .toc {
@@ -291,7 +309,7 @@
 <h2 id="tdd"><span class="num">1</span>Total daily dose (TDD)</h2>
 <p>You enter the virtual patient’s age (18 to 100 years), sex, weight, height and activity level. Everything else is derived from these, starting with the total daily dose: the insulin the patient needs in a day, basal and boluses together, in insulin units (U). The derived parameters are then locked (“Protected Parameters”), so that you learn the patient’s response by watching it, as you would with a real person.</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mtext>weight</mtext><mo>×</mo><mtext>rate</mtext><mo>×</mo><mtext>activity</mtext><mo>×</mo><mtext>sex</mtext><mspace width="0.6em"></mspace><mtext class="unit">U/day, at least 5 U</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>TDD</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>weight</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>rate</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>activity</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>sex</mtext></mrow></math><span class="eq-unit">U/day, at least 5 U</span></div>
 </div>
 <ul class="legend">
   <li><strong>weight:</strong> in kg.</li>
@@ -301,10 +319,10 @@
 </ul>
 <p>Weight-based dosing is the usual starting point: most studies find a total daily dose of around 0.5–0.6 U/kg. Davidson and colleagues at Atlanta Diabetes Associates developed the Accurate Insulin Management (AIM) system, a consistent set of dosing guidelines for the total daily dose, the basal insulin, the insulin sensitivity factor (ISF) and the carb ratio (CR), the last two explained in <a href="#isf-cr">section 2</a>. They derived its constants from the records of 167 insulin pump users with good glucose control (glycated haemoglobin, HbA1c, of 7 % or less, and no severe hypoglycaemia). The AIM formulas are given for weight in pounds; we converted them to kilograms:</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>TDD</mtext><mo>=</mo><mn>0.24</mn><mo>×</mo><mtext>weight (lb)</mtext><mo>≈</mo><mn>0.53</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow></math>
-  <math display="block"><mrow><mtext>basal</mtext><mo>=</mo><mn>0.47</mn><mo>×</mo><mtext>TDD</mtext></mrow></math>
-  <math display="block"><mrow><mtext>ISF</mtext><mo>=</mo><mfrac><mrow><mn>1700</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math>
-  <math display="block"><mrow><mtext>CR</mtext><mo>=</mo><mfrac><mrow><mn>2.8</mn><mo>×</mo><mtext>weight (lb)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mo>≈</mo><mfrac><mrow><mn>6.2</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>TDD</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>0.24</mn><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>weight (lb)</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">≈</mo><mspace width="0.28em"></mspace><mn>0.53</mn><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>weight (kg)</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>basal</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>0.47</mn><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>TDD</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>ISF</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mfrac><mrow><mn>1700</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>CR</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mfrac><mrow><mn>2.8</mn><mo>×</mo><mtext>weight (lb)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">≈</mo><mspace width="0.28em"></mspace><mfrac><mrow><mn>6.2</mn><mo>×</mo><mtext>weight (kg)</mtext></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math></div>
 </div>
 <p><strong>Our choice:</strong> the adult rate of 0.55 U/kg, close to the AIM value. The age, activity and sex factors are our own simplification of the known effects of puberty, exercise and body composition on insulin needs.</p>
 <div class="sources">
@@ -319,8 +337,8 @@
 <h2 id="isf-cr"><span class="num">2</span>Insulin sensitivity factor and carb ratio</h2>
 <p>The insulin sensitivity factor (ISF) is how far 1 unit of insulin lowers glucose; the carb ratio (CR) is how many grams of carbohydrate 1 unit covers. Both come from the TDD with the classic rules:</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>ISF</mtext><mo>=</mo><mfrac><mrow><mn>1800</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">mg/dL per U, 10 to 250</mtext></mrow></math>
-  <math display="block"><mrow><mtext>CR</mtext><mo>=</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">g per U, 2 to 60</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>ISF</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mfrac><mrow><mn>1800</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math><span class="eq-unit">mg/dL per U, 10 to 250</span></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>CR</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mfrac><mrow><mn>500</mn></mrow><mrow><mtext>TDD</mtext></mrow></mfrac></mrow></math><span class="eq-unit">g per U, 2 to 60</span></div>
 </div>
 <p>In mmol/L the ISF is the same value divided by 18 (the “100 rule”). The literature proposes other constants: 1700 or 1960 for the ISF, and 450, 300–400 or a weight-adjusted formula for the carb ratio; the AIM system in <a href="#tdd">section 1</a> uses 1700 and a weight-based carb ratio.</p>
 <p><strong>Our choice:</strong> the 1800 and 500 rules, because they are the ones most often taught.</p>
@@ -377,7 +395,8 @@
 <h2 id="iob"><span class="num">4</span>Insulin on board (IOB)</h2>
 <p>Insulin on board is the insulin from earlier doses still to act: for each dose, the part of its activity curve not yet used. Bolus calculators subtract it so that doses do not stack.</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>IOB</mtext><mo>=</mo><mtext>bolus IOB</mtext><mo>+</mo><mo>(</mo><mtext>delivered pump basal</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>programmed pump basal</mtext><mo>)</mo><mspace width="0.25em"></mspace><mtext>IOB</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>IOB</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>bolus IOB</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>basal deviation IOB</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>basal deviation</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>delivered pump basal</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>programmed pump basal</mtext></mrow></math></div>
 </div>
 <p><strong>Our choice:</strong> the IOB the app displays and doses from leaves out long-acting injections, and a pump running its programmed schedule adds nothing; only a deviation from the schedule counts. The glucose itself is always driven by all the insulin, long-acting and basal included.</p>
 <div class="sources">
@@ -390,8 +409,8 @@
 <h2 id="bolus"><span class="num">5</span>Bolus calculation</h2>
 <p>A bolus consists of a meal insulin part and a correction insulin part, from which the insulin on board is subtracted. It brings together the carb ratio and the ISF (<a href="#isf-cr">section 2</a>) and the IOB (<a href="#iob">section 4</a>):</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>Bolus insulin</mtext><mo>=</mo><mtext>Meal insulin</mtext><mo>+</mo><mtext>Correction insulin</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>IOB</mtext></mrow></math>
-  <math display="block"><mrow><mtext>Bolus insulin</mtext><mo>=</mo><mfrac><mrow><mtext>CHO</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mo>+</mo><mfrac><mrow><mtext>Current BG</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>Target BG</mtext></mrow><mrow><mtext>ISF</mtext></mrow></mfrac><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>IOB</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>Bolus insulin</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>Meal insulin</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>Correction insulin</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>IOB</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>Bolus insulin</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mfrac><mrow><mtext>CHO</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mfrac><mrow><mtext>Current BG</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>Target BG</mtext></mrow><mrow><mtext>ISF</mtext></mrow></mfrac></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>IOB</mtext></mrow></math></div>
 </div>
 <ul class="legend">
   <li><strong>CHO:</strong> the carbohydrates of the meal, in grams.</li>
@@ -413,8 +432,8 @@
 <h2 id="step"><span class="num">6</span>From insulin and food to glucose</h2>
 <p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects: the carbohydrates being absorbed (<a href="#carbs">section 7</a>), the glucose released by the liver, called endogenous glucose production or EGP (<a href="#egp">section 8</a>) and the insulin acting (<a href="#insulin">section 3</a>). ΔG is the change in glucose over one step, in mg/dL.</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>ΔG</mtext><mo>=</mo><mtext>carbohydrate effect</mtext><mo>+</mo><mtext>EGP</mtext><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mtext>insulin effect</mtext></mrow></math>
-  <math display="block"><mrow><mtext>insulin effect</mtext><mo>=</mo><mtext>insulin activity (U/min)</mtext><mo>×</mo><mtext>5 min</mtext><mo>×</mo><mtext>ISF</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>ΔG</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>carbohydrate effect</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>EGP</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mtext>insulin effect</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>insulin effect</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>insulin activity (U/min)</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>5 min</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>ISF</mtext></mrow></math></div>
 </div>
 <p>True glucose is kept between 40 and 400 mg/dL. The same model, run forward from the latest reading, gives the forecast shown on the chart and used for the predictive alerts.</p>
 
@@ -425,7 +444,7 @@
   <li><strong>Slow part:</strong> the remaining grams, absorbed over the whole absorption time.</li>
 </ul>
 <div class="equation">
-  <math display="block"><mrow><mtext>carbohydrate effect</mtext><mo>=</mo><mtext>carbs absorbed (g)</mtext><mo>×</mo><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mspace width="0.6em"></mspace><mtext class="unit">mg/dL</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>carbohydrate effect</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mtext>carbs absorbed (g)</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac></mrow></math><span class="eq-unit">mg/dL</span></div>
 </div>
 <p>The ratio ISF / CR is how much 1 g of carbohydrate raises this patient’s glucose, the same relation the rules in <a href="#isf-cr">section 2</a> build on.</p>
 <p><strong>Our choice:</strong> the random share of the fast part makes two identical meals act a little differently, as real meals do; it is fixed per meal, so recalculating does not change it.</p>
@@ -439,8 +458,8 @@
 <h2 id="egp"><span class="num">8</span>Endogenous glucose production (EGP)</h2>
 <p>Between meals, glucose comes from the liver: endogenous glucose production. CGMSim ONE uses the cgmsim-lib model, a teaching simplification rather than a published physiological model:</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>EGP</mtext><mo>=</mo><mn>0.002</mn><mo>×</mo><mtext>weight</mtext><mo>×</mo><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac><mo>×</mo><mtext>rhythm</mtext><mo>×</mo><mtext>suppression</mtext><mspace width="0.6em"></mspace><mtext class="unit">mg/dL per min</mtext></mrow></math>
-  <math display="block"><mrow><mtext>rhythm</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mtext>hour</mtext></mrow><mrow><mn>24</mn></mrow></mfrac><mo>)</mo></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>EGP</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>0.002</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>weight</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mfrac><mrow><mtext>ISF</mtext></mrow><mrow><mtext>CR</mtext></mrow></mfrac></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>rhythm</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>suppression</mtext></mrow></math><span class="eq-unit">mg/dL per min</span></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>rhythm</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>1</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mn>0.2</mn><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mtext>hour</mtext></mrow><mrow><mn>24</mn></mrow></mfrac><mo>)</mo></mrow></math></div>
 </div>
 <ul class="legend">
   <li><strong>Daily rhythm:</strong> 20 % more at 06:00 and 20 % less at 18:00. It reproduces the dawn phenomenon, the early-morning rise in glucose.</li>
@@ -459,9 +478,9 @@
 <h2 id="sensor"><span class="num">9</span>Sensor noise</h2>
 <p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real continuous glucose monitor (CGM) does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
 <div class="equation">
-  <math display="block"><mrow><mtext>reading</mtext><mo>=</mo><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>×</mo><mtext>true glucose</mtext><mo>+</mo><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>+</mo><mtext>noise</mtext></mrow></math>
-  <math display="block"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mn>1.048</mn><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mn>0.033</mn><mi>d</mi><mo>+</mo><mn>0.002</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math>
-  <math display="block"><mrow><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">&#x2212;</mo><mn>6.398</mn><mo>+</mo><mn>6.179</mn><mi>d</mi><mo lspace="0.25em" rspace="0.25em">&#x2212;</mo><mn>0.448</mn><msup><mi>d</mi><mn>2</mn></msup><mspace width="0.6em"></mspace><mtext class="unit">mg/dL</mtext></mrow></math>
+  <div class="eq-line"><math displaystyle="true"><mrow><mtext>reading</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>true glucose</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>noise</mtext></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>1.048</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mn>0.033</mn><mi>d</mi></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mn>0.002</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math></div>
+  <div class="eq-line"><math displaystyle="true"><mrow><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mo form="prefix" lspace="0" rspace="0">&#x2212;</mo><mn>6.398</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mn>6.179</mn><mi>d</mi></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mn>0.448</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math><span class="eq-unit">mg/dL</span></div>
 </div>
 <ul>
   <li><strong>Noise:</strong> two second-order autoregressive (AR(2)) processes, one specific to the sensor and one common to all sensors, together about 8 mg/dL standard deviation, correlated over roughly 30 minutes.</li>
