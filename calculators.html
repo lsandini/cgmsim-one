@@ -254,12 +254,11 @@
 </div>
 
 <h3>Duration of insulin action (DIA)</h3>
-<p>6.5 hours for a sedentary patient, 6 for moderate, 5.7 for active and 5.5 for an athlete. With curvilinear insulin-on-board curves like ours, a duration of 4.5 to 6 hours fits rapid-acting insulin best, and OpenAPS requires at least 5 hours. The longer values reflect the slower insulin action we assume for less active patients.</p>
+<p>6.5 hours for a sedentary patient, 6 for moderate, 5.7 for active and 5.5 for an athlete. With curvilinear insulin-on-board curves like ours, a duration of 4.5 to 6 hours fits rapid-acting insulin best. The longer values reflect the slower insulin action we assume for less active patients.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3045234/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for optimal bolus calculator settings in adults. J Diabetes Sci Technol, 2011</a></li>
-    <li><a href="https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html" target="_blank" rel="noopener">Understanding insulin on board calculations. OpenAPS documentation</a></li>
   </ul>
 </div>
 
@@ -269,26 +268,20 @@
 <h2>How glucose changes, step by step</h2>
 <p>The simulation advances in 5-minute steps. At each step the patient’s true (noise-free) glucose changes by three effects:</p>
 <p class="formula">ΔG = carbohydrate effect + liver production − insulin effect</p>
-<p>True glucose is kept between 40 and 400 mg/dL. The same model run forward from the latest reading gives the forecast shown on the chart and used for the predictive alerts, the way open-source automated insulin delivery systems combine insulin and carbohydrate effects into a prediction.</p>
-<div class="sources">
-  <p>Sources</p>
-  <ul>
-    <li><a href="https://loopkit.github.io/loopdocs/operation/algorithm/prediction/" target="_blank" rel="noopener">Glucose prediction. LoopDocs</a></li>
-  </ul>
-</div>
+<p>True glucose is kept between 40 and 400 mg/dL. The same model run forward from the latest reading gives the forecast shown on the chart and used for the predictive alerts.</p>
 
 <h2>Insulin action</h2>
-<p>All insulin acts through exponential activity curves, the model used by the open-source automated insulin delivery systems OpenAPS (oref0), Loop and Trio. Each dose has a curve defined by its peak time and its duration; the curve rises, peaks and fades smoothly to zero at the end of its duration.</p>
+<p>All insulin acts through an exponential activity curve. Its formula was derived for Loop, an open-source automated insulin delivery algorithm that in 2023 became the first of its kind to be cleared by the US Food and Drug Administration (FDA). Each dose has a curve defined by its peak time and its duration; the curve rises, peaks and fades smoothly to zero at the end of its duration.</p>
 <p class="formula">insulin effect (mg/dL) = activity (U/min) × 5 min × ISF</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
-    <li><a href="https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html" target="_blank" rel="noopener">Understanding insulin on board calculations. OpenAPS documentation</a></li>
     <li><a href="https://github.com/LoopKit/Loop/issues/388#issuecomment-313442742" target="_blank" rel="noopener">Derivation of the exponential insulin activity curve. LoopKit, 2017</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10563523/" target="_blank" rel="noopener">Braune K, Hussain S, Lal R. The first regulatory clearance of an open-source automated insulin delivery algorithm. J Diabetes Sci Technol, 2023</a></li>
   </ul>
 </div>
 <ul>
-  <li><strong>Rapid-acting insulin</strong> (boluses): peak at 75 minutes for NovoRapid / Humalog, 55 minutes for Fiasp / Lyumjev, lasting the patient’s DIA. These are the oref0 defaults.</li>
+  <li><strong>Rapid-acting insulin</strong> (boluses): peak at 75 minutes for NovoRapid / Humalog, 55 minutes for Fiasp / Lyumjev, lasting the patient’s DIA. These are the peak times given in the derivation of the exponential curve.</li>
   <li><strong>Insulin pump:</strong> the basal rate is delivered as a small bolus every 5 minutes (rate ÷ 12), each on the same rapid-acting curve, only while the pump is running and only while its reservoir holds insulin.</li>
   <li><strong>Long-acting insulin</strong> (injections), on the same kind of curve, with durations from cgmsim-lib:
     <ul>
@@ -309,11 +302,11 @@
 </div>
 
 <h3>Insulin on board (IOB)</h3>
-<p>The glucose curve is driven by all insulin. The IOB the app displays is the “net” IOB used by oref0 and Trio: what remains of the boluses, plus the difference between the basal the pump delivered and the basal it was programmed to deliver. Long-acting injections are not included, and a pump running its schedule adds nothing.</p>
+<p>The glucose curve is driven by all insulin. Insulin on board is the insulin still to act, as bolus calculators track it. The IOB the app displays counts what remains of the boluses, plus the difference between the basal the pump delivered and the basal it was programmed to deliver. Long-acting injections are not included, and a pump running its schedule adds nothing.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
-    <li><a href="https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html" target="_blank" rel="noopener">Understanding insulin on board calculations. OpenAPS documentation</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3045234/" target="_blank" rel="noopener">Walsh J, Roberts R, Bailey T. Guidelines for optimal bolus calculator settings in adults. J Diabetes Sci Technol, 2011</a></li>
   </ul>
 </div>
 
