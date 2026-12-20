@@ -480,7 +480,7 @@
 </div>
 
 <h2 id="sensor"><span class="num">10</span>Sensor noise</h2>
-<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real continuous glucose monitor (CGM) does. The sensor follows the published error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
+<p>The app separates the patient’s true glucose from what the simulated sensor reads, as a real continuous glucose monitor (CGM) does. The sensor follows an error model of the Dexcom G6, a factory-calibrated sensor, where <em>d</em> is the sensor day:</p>
 <div class="equation">
   <div class="eq-line"><math displaystyle="true"><mrow><mtext>reading</mtext><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.28em"></mspace><mtext>true glucose</mtext></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mi>b</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mtext>noise</mtext></mrow></math></div>
   <div class="eq-line"><math displaystyle="true"><mrow><mi>a</mi><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">=</mo><mspace width="0.28em"></mspace></mrow></math><math displaystyle="true"><mrow><mn>1.048</mn></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">&#x2212;</mo><mspace width="0.28em"></mspace><mn>0.033</mn><mi>d</mi></mrow></math><math displaystyle="true"><mrow><mspace width="0.28em"></mspace><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.28em"></mspace><mn>0.002</mn><msup><mi>d</mi><mn>2</mn></msup></mrow></math></div>
@@ -488,13 +488,16 @@
 </div>
 <ul>
   <li><strong>Noise:</strong> two second-order autoregressive (AR(2)) processes, one specific to the sensor and one common to all sensors, together about 8 mg/dL standard deviation, correlated over roughly 30 minutes.</li>
-  <li><strong>Noise level:</strong> the patient’s noise level scales the noise and the drift; 5 reproduces the published G6 sensor, 0 gives exact readings.</li>
+  <li><strong>Noise level:</strong> the patient’s sensor noise, in percent, scales the noise and the drift together. 100% is the G6 model above and the default; it can be set from 50% to 150%. It is not a measure of the sensor’s accuracy.</li>
   <li><strong>Sessions:</strong> a new sensor warms up for 30 minutes and has its own noise. Readings range from 40 to 400 mg/dL, like a real sensor’s reporting limits.</li>
 </ul>
-<p><strong>Our choices:</strong> the model was fitted on 10-day sensors; the app’s sensors last 15 days, so the drift is stretched over 15 days. Sensor noise never affects the patient’s physiology. Forecasts show the expected sensor reading: they start at the latest reading and settle on the true glucose within 30–45 minutes.</p>
+<p><strong>Where the formula comes from:</strong> its form, a drift plus a sensor-specific and a common noise, is that of Facchinetti et al. (2014). The G6 coefficients are those of the open-source simulator LoopInsighT1, which names them “Dexcom G6 (Vettoretti 2019)”. The same research group’s open-access article (Sensors, 2019) describes a different G6 model, with a single noise process and a constant offset <em>b</em>, so its coefficients are not the ones shown here.</p>
+<p><strong>Our choices:</strong> the 50% to 150% range is ours, meant to cover ordinary differences between sensors. The model was fitted on 10-day sensors; the app’s sensors last 15 days, so the drift is stretched over 15 days. Sensor noise never affects the patient’s physiology. Forecasts show the expected sensor reading: they start at the latest reading and settle on the true glucose within 30–45 minutes.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
+    <li>Facchinetti A et al. Modeling the glucose sensor error. IEEE Trans Biomed Eng, 2014. <a href="https://doi.org/10.1109/TBME.2013.2284023" target="_blank" rel="noopener">DOI 10.1109/TBME.2013.2284023</a> (not open access)</li>
+    <li><a href="https://lt1.org" target="_blank" rel="noopener">LoopInsighT1</a>, open-source simulator (MIT license): the G6 coefficients</li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6928894/" target="_blank" rel="noopener">Vettoretti M et al. Development of an error model for a factory-calibrated continuous glucose monitoring sensor with 10-day lifetime. Sensors, 2019</a></li>
     <li>Vettoretti M, Del Favero S, Sparacino G, Facchinetti A. Modeling the error of factory-calibrated continuous glucose monitoring sensors: application to Dexcom G6 sensor data. IEEE EMBC, 2019. DOI 10.1109/EMBC.2019.8856790 (not open access)</li>
   </ul>
