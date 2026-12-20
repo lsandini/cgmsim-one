@@ -284,7 +284,7 @@
 
 <div class="disclaimer" role="note">
   <p class="disclaimer-title">Disclaimer</p>
-  <p><strong>Educational simulator, not a medical device.</strong> CGMSim ONE simulates a virtual adult with type 1 diabetes, entirely on your device. It does not connect to any glucose sensor, insulin pump or health record, and every value in it is simulated. Never use it to calculate or adjust a real insulin dose, or to make decisions about anyone’s health.</p>
+  <p><strong>Educational simulator, not a medical device.</strong> CGMSim ONE simulates a virtual adult with type 1 diabetes, entirely on your device. It does not connect to any glucose sensor, insulin pump or health record, and every value in it is simulated. Never use it to calculate or adjust a real insulin dose, or to make decisions about anyone’s health. Talk to your healthcare team before making any medical decision.</p>
 </div>
 
 <p>This page describes every calculation the app makes, the choices behind them and the literature they come from. The literature offers many ways to model glucose regulation, from simple rules of thumb to large systems of differential equations. CGMSim ONE deliberately uses simple, transparent models that run instantly on a phone and show the patterns that matter for learning: how insulin, food and the liver push glucose up and down over hours. They are not fitted to any real person and do not predict anyone’s glucose.</p>
@@ -424,7 +424,7 @@
   <li><strong>IOB:</strong> insulin on board.</li>
 </ul>
 <p>If no food is to be eaten, the meal insulin part is zero; if the glucose is already at the target, the correction insulin part is zero. Below the target the correction is negative and reduces the meal insulin.</p>
-<p><strong>Our choices:</strong> the target is the middle of the patient’s target range, and the result is never below 0 U. In the Android app, the bolus wizard shows each of these terms and rounds the dose down to the pump’s 0.1 U steps or the pen’s 1 U or 0.5 U steps; when the result is negative, it shows how many grams of carbohydrate would cover it instead. The iOS app does not include the bolus wizard.</p>
+<p><strong>Our choices:</strong> the target is the middle of the patient’s target range, and the result is never below 0 U. Where the bolus wizard is available, it shows each of these terms and rounds the dose down to the pump’s 0.1 U steps or the pen’s 1 U or 0.5 U steps; when the result is negative, it shows how many grams of carbohydrate would cover it instead.</p>
 <div class="sources">
   <p>Sources</p>
   <ul>
