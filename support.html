@@ -200,22 +200,26 @@
 <p>Delete the app and install it again. On its first launch the app opens the setup guide, where you create a new patient.</p>
 
 <h3>I don’t get any notifications.</h3>
-<p>Check that notifications are allowed for CGMSim ONE in your phone’s settings (on iPhone: <strong>Settings › Notifications › CGMSim ONE</strong>), and that <strong>CGM Notifications</strong> is switched on in the app’s Settings tab. The <strong>Send Test Notification</strong> button there sends one right away, so you can check.</p>
+<p>Check that notifications are allowed for CGMSim ONE in your phone’s settings (on iPhone: <strong>Settings › Notifications › CGMSim ONE</strong>), and that <strong>CGM Notifications</strong> is switched on in the app’s Settings tab. The <strong>Send Test Notification</strong> button there sends one within a few seconds, so you can check.</p>
+
+<h3>Are the alerts about a real person?</h3>
+<p>No. Every glucose, sensor, pump and basal insulin alert is about the virtual patient, and its title starts with “Simulated:”. When an alert asks for carbs or insulin, it means logging them in the app. Never treat yourself or anyone else because of an alert from this app.</p>
 
 <h3>Why don’t alerts change while the app is closed?</h3>
 <p>Alerts are scheduled on your phone from the latest forecast, each time the app runs. While the app is closed nothing recalculates them, so alerts follow the forecast made the last time you used it. Open the app to bring them up to date.</p>
 
 <h3>The sensor expired, or the pump reservoir is running low.</h3>
-<p>Like a real CGM, the simulated sensor lasts 15 days. When it is about to expire, a banner on the Glucose tab offers <strong>Start new sensor</strong>; a new sensor warms up for 30 minutes before readings appear. For the pump, tap <strong>Refill</strong> on the reservoir banner, or go to <strong>Treatments › Setup › Refill reservoir</strong>.</p>
+<p>Like a real CGM, the simulated sensor lasts 15 days. In its last 24 hours, and once it has expired, a banner on the Glucose tab offers <strong>Start new sensor</strong>; a new sensor warms up for 30 minutes before readings appear. For the pump, tap <strong>Refill</strong> on the reservoir banner, which appears below 50 U, or go to <strong>Treatments › Setup › Refill reservoir</strong>.</p>
 
 <h3>How do I switch between mg/dL and mmol/L, or change how the chart looks?</h3>
 <p>In the Settings tab: units, light or dark appearance, glucose colours, the Classic or Studio chart style and the linear or logarithmic scale.</p>
 
 <h3>What are the Protected Parameters?</h3>
-<p>The patient’s insulin sensitivity, carb ratio and other dynamics follow from their age, weight, height and fitness level. They are hidden on purpose, so that you learn how the patient responds by watching, as you would with a real person.</p>
+<p>The virtual patient’s insulin sensitivity (ISF), carb ratio (CR), insulin duration (DIA), total daily dose (TDD) and sensor noise. The app estimates the first four from the patient’s age, weight, gender and activity level; sensor noise starts at 100 %, typical of a Dexcom G6. They are locked at first, so that you can learn how the patient responds by watching.</p>
+<p>To see or change them, open the <strong>Profile</strong> tab, tap <strong>Protected Parameters</strong>, then tap <strong>Unlock</strong> three times. There is no password. Each value can be changed within set limits, but this can make the simulation less realistic. Tap <strong>Lock</strong> to hide them again. These values are for the simulated patient only: never use them for real insulin doses.</p>
 
 <h3>How does the simulation calculate the patient’s glucose?</h3>
-<p>Every model and formula the app uses, the choices behind them and their open-access references are described in <a href="calculators.html">Simulation methodology</a>.</p>
+<p>Every model and formula the app uses, the choices behind them and their open-access references are described in <a href="calculators.html">Simulation methodology</a>. A shorter version is in the app and works offline: <strong>Settings › About › Calculation formulas</strong>.</p>
 
 <h2>Privacy and terms</h2>
 <p>Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms-of-service.html">Terms of Service</a>. How the simulation works is explained in <a href="calculators.html">Simulation methodology</a>.</p>
