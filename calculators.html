@@ -489,7 +489,7 @@
 <ul>
   <li><strong>Noise:</strong> two second-order autoregressive (AR(2)) processes, one specific to the sensor and one common to all sensors, together about 8 mg/dL standard deviation, correlated over roughly 30 minutes.</li>
   <li><strong>Noise level:</strong> the patient’s sensor noise, in percent, scales the noise and the drift together. 100% is the G6 model above and the default; it can be set from 50% to 150%. It is not a measure of the sensor’s accuracy.</li>
-  <li><strong>Sessions:</strong> a new sensor warms up for 30 minutes and has its own noise. Readings range from 40 to 400 mg/dL, like a real sensor’s reporting limits.</li>
+  <li><strong>Sessions:</strong> a new sensor warms up for 60 minutes and has its own noise. Readings range from 40 to 400 mg/dL, like a real sensor’s reporting limits.</li>
 </ul>
 <p><strong>Where the formula comes from:</strong> its form, a drift plus a sensor-specific and a common noise, is that of Facchinetti et al. (2014). The G6 coefficients are those of the open-source simulator LoopInsighT1, which names them “Dexcom G6 (Vettoretti 2019)”. The same research group’s open-access article (Sensors, 2019) describes a different G6 model, with a single noise process and a constant offset <em>b</em>, so its coefficients are not the ones shown here.</p>
 <p><strong>Our choices:</strong> the 50% to 150% range is ours, meant to cover ordinary differences between sensors. The model was fitted on 10-day sensors; the app’s sensors last 15 days, so the drift is stretched over 15 days. Sensor noise never affects the patient’s physiology. Forecasts show the expected sensor reading: they start at the latest reading and settle on the true glucose within 30–45 minutes.</p>
@@ -500,6 +500,23 @@
     <li><a href="https://lt1.org" target="_blank" rel="noopener">LoopInsighT1</a>, open-source simulator (MIT license): the G6 coefficients</li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6928894/" target="_blank" rel="noopener">Vettoretti M et al. Development of an error model for a factory-calibrated continuous glucose monitoring sensor with 10-day lifetime. Sensors, 2019</a></li>
     <li>Vettoretti M, Del Favero S, Sparacino G, Facchinetti A. Modeling the error of factory-calibrated continuous glucose monitoring sensors: application to Dexcom G6 sensor data. IEEE EMBC, 2019. DOI 10.1109/EMBC.2019.8856790 (not open access)</li>
+  </ul>
+</div>
+
+<h3 id="blood-test">Blood glucose tests</h3>
+<p>The app’s <strong>BG</strong> button takes a simulated blood glucose test (a fingerstick) of the virtual patient. A CGM follows the glucose in the fluid under the skin, which lags behind the blood. The test therefore reads the simulated glucose 8 minutes ahead of the CGM, taken from the forecast: above the CGM while glucose rises, below it while it falls.</p>
+<ul>
+  <li><strong>Meter error:</strong> random, within the accuracy limits of the ISO 15197:2013 standard: ±15 mg/dL below 100 mg/dL (±0.8 below 5.5 mmol/L) and ±15% from 100 mg/dL (5.5 mmol/L). The standard asks for at least 95% of results inside these limits. The app draws the error from a normal distribution whose 95% range matches them, and draws again when it falls outside, so no result exceeds them.</li>
+  <li><strong>Range:</strong> the meter shows results from 20 to 600 mg/dL or 1.1 to 33.3 mmol/L. The virtual patient’s glucose stays between 40 and 400 mg/dL (2.2 and 22.2 mmol/L). With the meter error, a test can read slightly outside that range.</li>
+  <li><strong>Interval:</strong> the next test is possible 5 minutes after the last one.</li>
+  <li><strong>Only a measurement:</strong> a test never changes the simulation, the forecast, the alerts or the time in range.</li>
+</ul>
+<p><strong>Our choices:</strong> the 8 minutes. Basu et al. measured a median delay of 6.8 minutes (4.8 to 9.8) from blood to the fluid under the skin, in fasting adults with type 1 diabetes. We read the forecast ahead instead of adding a delay to the sensor model, so that the CGM curve, its forecast and the alerts stay as they are.</p>
+<div class="sources">
+  <p>Sources</p>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4495531/" target="_blank" rel="noopener">Basu A et al. Time lag of glucose from intravascular to interstitial compartment in type 1 diabetes. J Diabetes Sci Technol, 2015</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5500346/" target="_blank" rel="noopener">Lin SP et al. Demonstration of disinfection procedure for the development of accurate blood glucose meters in accordance with ISO 15197:2013. PLoS One, 2017</a> (states the standard’s limits)</li>
   </ul>
 </div>
 
